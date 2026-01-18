@@ -1,0 +1,409 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+nav {
+  width: 100%
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  height: 50px;
+  width: 100%;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  z-index: 100;
+}
+
+.container-nav-pages {
+    border: 0.5px solid grey;
+    border-radius: 3em;
+    padding: 0.1em;
+  }
+
+@media (prefers-color-scheme: light) {
+  .container-theme {
+    background-color: #f1f1f1;
+  }
+  .text-theme {
+    color: black;
+  }
+  .nav-lang-toggle:hover {
+    color: white;
+  }
+  .btn-lesson {
+    background-color: #e0e1ff;
+  }
+  .email-field, .password-field, .pronounciation-field, .english-meaning-field, .chinese-meaning-field, .dialect-select-field, .search-box {
+    border: 0.1em solid #b2b2b2;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .container-theme {
+    background-color: #2e3b47;
+  }
+  .text-theme {
+    color: white;
+  }
+  .nav-lang-toggle:hover {
+    color: white;
+  }
+  .btn-lesson {
+    background-color: #4b4e83;
+  }
+  .email-field, .password-field, .pronounciation-field, .english-meaning-field, .chinese-meaning-field, .dialect-select-field, .search-box {
+    background-color: #303030;
+    border: 0.1em solid #767676;
+  }
+}
+
+/*
+.nav-logo stretches to take all space of left of center
+.nav-right stretches to take all space of right of center
+.nav-center stays exactly in the middle of the navbar, cause .nav-logo and .nav-right flex items balances it
+*/
+.nav-logo {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  flex: 1;
+}
+
+.nav-pages {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  flex: 0;
+  justify-content: center;
+}
+
+.nav-lang {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  flex: 1;
+  justify-content: flex-end;
+
+  /* Once changed to ul, the li properties no longer apply and need to reset for the centering trick to work */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 10px;
+}
+
+.nav-img-logo {
+  display: block;
+  align-items: center;
+  justify-content: center;
+  max-height: 120%;
+  height: 120%;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-pages-link {
+  padding: 14px 16px;
+  width: 6em;
+}
+
+.nav-pages-link:hover {
+  color: #fff;
+  background-color: #8f4040;
+  border-radius: 2em;
+}
+
+.nav-logo-link:hover {
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.nav-lang-toggle {
+  padding: 14px 16px;
+  border-radius: 2em;
+}
+
+.nav-lang-toggle:hover {
+  background-color: #8f4040;
+  border-radius: 2em;
+}
+
+.profile-img:hover {
+  filter: invert(100%);
+}
+
+.nav-pages {
+  margin: 0 auto;
+}
+
+/* Navbar links */
+li a, .dropbtn {
+  display: inline-block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+/* Hover effect on links */
+li a:hover, .dropdown:hover .btn-dropdown {
+  background-color: #8f4040;
+  border-radius: 2em;
+}
+
+/* Dropdown container */
+li.dropdown {
+  position: relative;       /* needed for absolute dropdown menu */
+  display: inline-block;
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-dialect {
+  display: none;
+  position: absolute;       /* positioned relative to li.dropdown */
+  background-color: #f9f9f9;
+  min-width: 160px;
+  border: 0.1em solid rgb(221, 221, 221);
+  border-radius: 1.5em;
+  margin-top: 1em;
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-dialect a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Hover effect on dropdown links */
+.dropdown-dialect a:hover {
+  color: #646cff;
+  background-color: #f1f1f1;
+}
+
+#dropdown-dialect-show {
+  display: none;
+}
+
+.home {
+  position: relative;
+}
+
+.home-E {
+  position: absolute;
+  top: 45%;
+  right: 20%;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.home-S {
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.home-W {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.home-N {
+  position: absolute;
+  top: 25%;
+  right: 30%;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.home-start {
+  position: absolute;
+  top: 35%;
+  left: 12%;
+}
+
+.btn-lesson {
+  border-radius: 2em;
+  width: 3em;
+  height: 3em;
+  font-size: 1.5em;
+}
+
+.one {
+  position: absolute;
+  top: 25%;
+  left: 13%;
+}
+
+.two {
+  position: absolute;
+  top: 15%;
+  left: 18%;
+}
+
+.three {
+  position: absolute;
+  top: 10%;
+  left: 25%;
+}
+
+.home-map-img {
+  width: 90%;
+  translate: 0 2em;
+  opacity: 0.15;
+}
+
+.main {
+  padding: 0;
+  margin: 0.5em;
+}
+
+.search-div {
+  margin-top: 3em;
+}
+
+.search-box {
+  margin-right: 1em;
+}
+
+.container-dict {
+  display: flex;
+  flex-wrap: wrap;  /* For word boxes to move to next row */
+  justify-content: center;
+}
+
+.container-phrase {
+  padding: 1em;
+  width: 15em;     /* Fixed width for each box */
+  flex-shrink: 0;   /* Prevent boxes from squeezing more than 200px */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.btn-improve-dict {
+  padding: 12px 16px;
+  border-radius: 2em;
+  border: none;
+  cursor: pointer;
+  margin: 1em;
+}
+
+.btn-contribute {
+  position: fixed;
+  bottom: 1em;
+  left: 1em;
+  z-index: 1000;
+
+  padding: 12px 16px;
+  border-radius: 2em;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-contribute:hover, .btn-improve-dict:hover {
+  color: white;
+  background-color: #8f4040;
+}
+
+.sign-in-form, .pronounciation, .english-meaning, .chinese-meaning, .dialect-select {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sign-in-form label, .pronounciation label, .english-meaning label, .chinese-meaning label, .dialect-select label {
+  width: 30%;
+  text-align: left;
+  font-size: 1em;
+}
+
+.email-field, .password-field, .pronounciation-field, .english-meaning-field, .chinese-meaning-field, .dialect-select-field, .search-box {
+  padding: 1em;
+  margin-top: 0.5em;
+  margin-bottom: 1em;
+  width: 30%;
+  border-radius: 0.8em;
+  align-content: center;
+  font-size: 0.8em;
+}
+
+.btn-login {
+  margin: 3em;
+  width: 10%;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
