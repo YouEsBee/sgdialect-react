@@ -31,8 +31,10 @@ const removeAll = () => {
     return http.delete('/dictionary');
 };
 
-const findByTitle = (title) => {
-    return http.get(`/dictionary?title=${title}`);
+
+// by title (pronounciation) (req.query.title)
+const findByTitle = (searchTitle, searchBy) => {
+    return http.get(`/dictionary?search=${searchTitle}&category=${searchBy}`);
 };
 
 export default {

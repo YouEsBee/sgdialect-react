@@ -38,13 +38,23 @@ export const create = (req, res) => {
 
 // Retrieve all dialect words
 export const findAll = (req, res) => {
-    // Allow a filter condition via query parameter
-    const title = req.query.title;
+    // Filter conditions via query parameters search and category
+    const search = req.query.search;
+    const category = req.query.category;
+
+    let condition = null;
 
     // title ?        checks whether the title variable is truthy
     // [Op.like]      tells database to perform a partial match search rather than exact match
     // %${title}%     % symbols are SQL wildcards, will find any record where title contains the thing in const title
-    const condition = title ? { title: {[Op.like]: `%${title}%`}} : null;
+    if (search && category) {
+        condition = {
+            [category]: { [Op.iLike]: `%${search}%`},
+        };
+    } else if (search) {
+        // Fallback if no category provided
+        condition = {title:{[Op.iLike]: `%${search}%`}};
+    }
 
     Dictionary.findAll({ where: condition })
         .then((data) => {
@@ -56,6 +66,27 @@ export const findAll = (req, res) => {
             });
         });
 };
+
+// // Retrieve all dialect words
+// export const findAll = (req, res) => {
+//     // Allow a filter condition via query parameter
+//     const title = req.query.title;
+
+//     // title ?        checks whether the title variable is truthy
+//     // [Op.like]      tells database to perform a partial match search rather than exact match
+//     // %${title}%     % symbols are SQL wildcards, will find any record where title contains the thing in const title
+//     const condition = title ? { title: {[Op.like]: `%${title}%`}} : null;
+
+//     Dictionary.findAll({ where: condition })
+//         .then((data) => {
+//             res.send(data);
+//         })
+//         .catch((error) => {
+//             res.status(500).send({
+//                 message: error.message || "An error occured while retrieving the words in the dictionary."
+//             });
+//         });
+// };
 
 // Find a single word by ID
 export const findOne = (req, res) => {

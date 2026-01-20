@@ -7,10 +7,18 @@ export default function DictionaryPage() {
     const [currentWord, setCurrentWord] = useState(null);
     const [currentIndex, setCurrentIndex] = useState(-1);
     const [searchTitle, setSearchTitle] = useState("");
+    const [searchBy, setSearchBy] = useState("en");
+    const [placeholderTxt, setPlaceholderTxt] = useState("english meaning");
 
+    // displays all words in dictionary
     useEffect(() => {
         retrieveWords();
     }, []);
+
+    // searches every time input in search box changes
+    useEffect(() => {
+        findByTitle();
+    }, [searchTitle, searchBy]);
 
     const onChangeSearchTitle = (e) => {
         setSearchTitle(e.target.value);
@@ -50,7 +58,7 @@ export default function DictionaryPage() {
     };
 
     const findByTitle = () => {
-        DictionaryService.findByTitle(searchTitle)
+        DictionaryService.findByTitle(searchTitle, searchBy)
             .then((res) => {
                 setWords(res.data);
                 setCurrentWord(null);
@@ -62,11 +70,42 @@ export default function DictionaryPage() {
             });
     }
 
+    const selectCriterion = (e) => {
+        const val = e.target.value;
+
+        setSearchBy(val);
+
+        const placeholders = {
+            en: "english meaning",
+            cn: "chinese meaning",
+            title: "pronounciation (intonation required)",
+        }
+
+        setPlaceholderTxt(placeholders[val] || "english meaning");
+    }
+
+    const clearSearchBox = () => {
+        setSearchTitle("");
+    };
+
+    const isSearchBoxEmpty = searchTitle.trim() === "";
+
     return (
         <>
         <div className="search-div">
-            <input className="search-box" type="text" placeholder="Search by pronounciation" value={searchTitle} onChange={onChangeSearchTitle}/>
-            <button onClick={findByTitle}>Search</button>
+            <i className="fa-solid fa-magnifying-glass search-label"></i>
+            <input id="search-box" className="search-box" type="text" placeholder={"Search by " + placeholderTxt} value={searchTitle} onChange={onChangeSearchTitle}/>
+            {!isSearchBoxEmpty && (
+                <button id="close-btn" className="close-btn container-theme" onClick={clearSearchBox}>
+                    <i className="fa-solid fa-xmark"></i>
+                </button>
+            )}
+        </div>
+
+        <div id="search-options-div" className="search-options-div">
+            <button id="options-btn-en" className={searchBy === "en" ? "active-options-btn" : "options-btn"} value="en" onClick={selectCriterion}>EN</button>
+            <button id="options-btn-cn" className={searchBy === "cn" ? "active-options-btn" : "options-btn"} value="cn" onClick={selectCriterion}>CN</button>
+            <button id="options-btn-title" className={searchBy === "title" ? "active-options-btn" : "options-btn"} value="title" onClick={selectCriterion}>Pronounciation</button>
         </div>
 
         <div className="container-dict">
@@ -85,48 +124,6 @@ export default function DictionaryPage() {
 
         </>
         
-        
     );
 
-    // let dialect = "Hokkien";
-
-    // return (
-    //     <>
-    //     <h1>{dialect} Dictionary</h1>
-        
-    //     <div className="container-dict">
-    //         <div className="container-phrase">
-    //             <h2 className="dialect-phrase">Lì Hò</h2>
-    //             <p className="translated-meaning">EN: Hello</p>
-    //             <p className="translated-meaning">中文: 你好</p>
-    //         </div>
-    //         <div className="container-phrase">
-    //             <h2 className="dialect-phrase">Gám Xiǎ</h2>
-    //             <p className="translated-meaning">EN: Thanks</p>
-    //             <p className="translated-meaning">中文: 感谢/谢谢</p>
-    //         </div>
-    //         <div className="container-phrase">
-    //             <h2 className="dialect-phrase">Kèh Kyǐ</h2>
-    //             <p className="translated-meaning">EN: Polite</p>
-    //             <p className="translated-meaning">中文: 客气</p>
-    //         </div>
-    //         <div className="container-phrase">
-    //             <h2 className="dialect-phrase">Huā Hì</h2>
-    //             <p className="translated-meaning">EN: Happy</p>
-    //             <p className="translated-meaning">中文: 开心</p>
-    //         </div>
-    //         <div className="container-phrase">
-    //             <h2 className="dialect-phrase">Sīn Tèh</h2>
-    //             <p className="translated-meaning">EN: Body</p>
-    //             <p className="translated-meaning">中文: 身体</p>
-    //         </div>
-    //         <div className="container-phrase">
-    //             <h2 className="dialect-phrase">Tīn Syǐ</h2>
-    //             <p className="translated-meaning">EN: Weather</p>
-    //             <p className="translated-meaning">中文: 天气</p>
-    //         </div>
-    //     </div>
-        
-    //     </>
-    // );
 };

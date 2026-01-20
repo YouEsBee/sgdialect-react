@@ -72,8 +72,15 @@ nav {
   }
 
 @media (prefers-color-scheme: light) {
-  .container-theme {
+  .container-theme, .options-btn {
     background-color: #f1f1f1;
+  }
+  .active-options-btn {
+    color: white;
+    background-color: #8f4040;
+  }
+  .search-label {
+    color: #b2b2b2;
   }
   .text-theme {
     color: black;
@@ -90,8 +97,15 @@ nav {
 }
 
 @media (prefers-color-scheme: dark) {
-  .container-theme {
+  .container-theme, .options-btn {
     background-color: #2e3b47;
+  }
+  .active-options-btn {
+    color: white;
+    background-color: #8f4040;
+  }
+  .search-label {
+    color: #b2b2b2;
   }
   .text-theme {
     color: white;
@@ -326,10 +340,44 @@ li.dropdown {
 
 .search-div {
   margin-top: 3em;
+  margin-bottom: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
+.search-label {
+  font-size: 1.5em;
 }
 
 .search-box {
-  margin-right: 1em;
+  height: 1em;
+  padding: 1em;
+  width: 34%;
+  border-radius: 0.8em;
+  align-content: center;
+  font-size: 0.8em;
+}
+
+.close-btn {
+  border-radius: 50%;
+  padding: 0em;
+  margin-left: 0.2em;
+  height: 3em;
+  width: 3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-options-div {
+  margin-top: 0.1em;
+}
+
+.options-btn, .active-options-btn {
+  margin: 0.5em;
+  width: 10em;
 }
 
 .container-dict {
@@ -383,7 +431,7 @@ li.dropdown {
   font-size: 1em;
 }
 
-.email-field, .password-field, .pronounciation-field, .english-meaning-field, .chinese-meaning-field, .dialect-select-field, .search-box {
+.email-field, .password-field, .pronounciation-field, .english-meaning-field, .chinese-meaning-field, .dialect-select-field {
   padding: 1em;
   margin-top: 0.5em;
   margin-bottom: 1em;
