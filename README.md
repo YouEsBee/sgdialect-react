@@ -15,6 +15,14 @@ Is an app really necessary? Having an app requires maintaing both the app code a
 have an app, a website and a backend server side, which all requires a lot of maintenance. A website would be a more
 practical option in the long run.
 
+## Screenshots
+
+Some screenshots of the website's progress so far!
+![SG Dialect Homepage](screenshots/ss_sgdialect_home.png?raw=true "Homepage")
+![SG Dialect Dictionary](screenshots/ss_sgdialect_dict.png?raw=true "Dictionary")
+![SG Dialect Select Dialect](screenshots/ss_sgdialect_select.png?raw=true "Select Dialect")
+![SG Dialect Search](screenshots/ss_sgdialect_dict_search.png?raw=true "Search")
+
 ## Contribute
 
 Feel free to join in to make this project a reality!
