@@ -1,17 +1,21 @@
 import {Link} from 'react-router-dom';
-import {useState} from 'react';
+import { useSettings } from './settings/SettingsUse';
 
 export default function NavBar() {
 
-    // TODO: fetch dialect and lang from user session
-    const [dialect, setDialect] = useState("Hokkien");
-    const [lang, setLang] = useState("EN");
+    // deconstruction
+    // dialect and lang variables are global settings
+    const {dialect, lang, setSettings} = useSettings();
+
     const BASE_URL = import.meta.env.BASE_URL;
 
     // Change language when button is clicked
     function ChangeLang() {
         // if lang is EN change to CN otherwise change to EN
-        setLang(lang === "EN" ? "中" : "EN");
+        setSettings(prevSettings => ({
+            ...prevSettings,
+            lang: prevSettings.lang === "EN" ? "中" : "EN",
+        }));
     };
 
     // Open dropdown by changing display css property to block
@@ -27,7 +31,10 @@ export default function NavBar() {
     function ChangeDialect(e,newDialect) {
         e.preventDefault();
 
-        setDialect(newDialect);
+        setSettings(prevSettings => ({
+            ...prevSettings,
+            dialect: newDialect,
+        }));
 
         const dropdown = document.getElementById("dropdown-dialect-show");
         dropdown.style.display = "none";

@@ -24,7 +24,7 @@ export default function ModifyDictionary() {
     };
 
     const newWord = () => {
-        setDialect("");
+        setDialect("hokkien");
         setTitle("");
         setEN("");
         setCN("");

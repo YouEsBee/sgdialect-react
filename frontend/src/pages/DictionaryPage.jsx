@@ -1,6 +1,7 @@
 import {useState, useEffect} from "react";
 import DictionaryService from "../services/dictionary.service.js";
 import {Link} from "react-router-dom";
+import { useSettings } from "../settings/SettingsUse.jsx";
 
 export default function DictionaryPage() {
     const [words, setWords] = useState([]);
@@ -9,6 +10,7 @@ export default function DictionaryPage() {
     const [searchTitle, setSearchTitle] = useState("");
     const [searchBy, setSearchBy] = useState("en");
     const [placeholderTxt, setPlaceholderTxt] = useState("english meaning");
+    const {dialect} = useSettings();
 
     // displays all words in dictionary
     useEffect(() => {
@@ -109,7 +111,9 @@ export default function DictionaryPage() {
         </div>
 
         <div className="container-dict">
-            {words.map((word, index) => (
+            {words
+            .filter(word => word.dialect?.toLowerCase() === dialect?.toLowerCase())
+            .map((word, index) => (
                 <div className="container-phrase" key={index} onClick={() => setActiveWord(word, index)}>
                     <h2 className="dialect-phrase">{word.title}</h2>
                     <p className="translated-meaning">EN: {word.en}</p>

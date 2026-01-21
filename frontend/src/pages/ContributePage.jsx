@@ -7,8 +7,10 @@ export default function ContributePage() {
         <p>Know either one of the Singaporean Chinese dialects?<br/>Have brilliant ideas on making our website better?<br/>Expert on web dev?</p>
         <p><b>You can help!</b></p>
         <p>The dialect guru? Help improve our dictionary!<br/>For the other experts, visit our Github page to learn more!</p>
-        <Link className="btn-improve-dict container-theme text-theme" to="/modify">Improve Dictionary</Link>
-        <button className="btn-improve-dict container-theme text-theme">Project Github</button>
+        <div className="btn-improve-div">
+            <Link className="btn-improve-dict container-theme text-theme" to="/modify">Improve Dictionary</Link>
+            <a className="btn-improve-dict container-theme text-theme" target="_blank" href="https://github.com/YouEsBee/sgdialect-react">Project Github</a>
+        </div>
         </>
     );
 };
